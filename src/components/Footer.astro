@@ -1,0 +1,26 @@
+---
+export interface Props {
+  primaryColor: string;
+  name: string;
+}
+
+const { primaryColor, name } = Astro.props;
+---
+
+<footer>
+  <p>&copy; 2023 {name}. Todos los derechos reservados.</p>
+</footer>
+
+<style>
+  footer {
+    background-color: var(--primary);
+    color: rgb(255, 255, 255);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+  
+  :global(html) {
+    --primary: ${primaryColor};
+  }
+</style>
